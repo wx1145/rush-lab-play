@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>RUSH LAB · 像素格斗</title>
+    <link rel="icon" href="./assets/mark-CTgQT7v_.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-BehIYW1K.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQH1x4Nf.css">
+  </head>
+  <body>
+    <section id="lobby" aria-label="主菜单">
+      <canvas width="640" height="360" id="skyline" aria-hidden="true"></canvas>
+      <div class="poster-shade"></div>
+      <div class="menu-body">
+        <div class="edition"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2044%2034'%20fill='%23ffdb52'%3e%3cpath%20d='M6%202h12l8%2015-15%2015H0l15-15zm17%200h12l8%2015-15%2015H16l15-15z'/%3e%3c/svg%3e" alt="" />PIXEL FIGHTING <i></i> 11</div>
+        <div class="logo" aria-label="RUSH LAB">RUSH<span>LAB</span></div>
+        <div class="menu-list">
+          <button id="continue" hidden><b>继续对战</b><span>RESUME</span></button>
+          <button id="solo"><b>单人对战</b><span>START</span></button>
+          <button id="local"><b>本地双人</b><span>VERSUS</span></button>
+          <button id="training"><b>训练模式</b><span>TRAINING</span></button>
+          <button id="online"><b>远程对战</b><span>ONLINE</span></button>
+          <button id="options"><b>操作设置</b><span>SETTINGS</span></button>
+          <button id="about"><b>关于游戏</b><span>ABOUT</span></button>
+        </div>
+      </div>
+      <div class="menu-foot">
+        <div><kbd>↑</kbd> <kbd>↓</kbd> 选择　<kbd>Enter</kbd> 确认</div>
+        <span>RUSH LAB　/　V 0.11.1</span>
+      </div>
+    </section>
+    <main hidden>
+      <header>
+        <div class="title">
+          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2044%2034'%20fill='%23ffdb52'%3e%3cpath%20d='M6%202h12l8%2015-15%2015H0l15-15zm17%200h12l8%2015-15%2015H16l15-15z'/%3e%3c/svg%3e" alt="" />
+          <h1>RUSH<span>LAB</span></h1>
+          <strong>双人对战</strong>
+        </div>
+        <nav aria-label="对战控制">
+          <button id="home" aria-label="主菜单">
+            <svg viewBox="0 0 24 24"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z" /></svg
+            ><span>菜单</span>
+          </button>
+          <button id="select" aria-label="角色选择">
+            <svg viewBox="0 0 24 24">
+              <circle cx="9" cy="8" r="4" />
+              <path d="M2 21v-2a7 7 0 0 1 14 0v2M16 4a4 4 0 0 1 0 8m2 2q4 2 4 7" /></svg
+            ><span>选人</span>
+          </button>
+          <button id="guide" aria-label="出招表">
+            <svg viewBox="0 0 24 24"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10" /></svg
+            ><span>出招表</span>
+          </button>
+          <button id="pause" aria-label="暂停">
+            <svg viewBox="0 0 24 24">
+              <path
+                id="pause-icon"
+                d="M6 4h4v16H6zM14 4h4v16h-4z"
+                fill="currentColor"
+                stroke="none"
+              /></svg
+            ><span>暂停</span>
+          </button>
+          <button id="reset" aria-label="重置">
+            <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7" /></svg
+            ><span>重置</span>
+          </button>
+          <button id="settings" class="primary" aria-label="按键设置">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <path
+                d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M9 15.5h6"
+              /></svg
+            ><span>按键设置</span>
+          </button>
+        </nav>
+      </header>
+      <section class="arena" aria-label="落日天台">
+        <canvas aria-label="双人对战，玩家一使用 WASD，玩家二使用方向键"></canvas>
+        <div class="hud" aria-label="对战状态">
+          <div class="meter p1">
+            <div class="life"><i></i><b></b></div>
+            <div class="caption">
+              <strong>P1</strong><span class="score"></span><output></output>
+            </div>
+          </div>
+          <div class="timer"><b>99</b><small>ROUND 1</small></div>
+          <div class="meter p2">
+            <div class="life"><i></i><b></b></div>
+            <div class="caption">
+              <strong>P2</strong><span class="score"></span><output></output>
+            </div>
+          </div>
+        </div>
+        <div class="readout p1">
+          <div hidden><em></em><strong></strong><span></span></div>
+          <code hidden></code>
+        </div>
+        <div class="readout p2">
+          <div hidden><em></em><strong></strong><span></span></div>
+          <code hidden></code>
+        </div>
+        <div id="loading" role="status">载入角色图集…</div>
+        <div id="outcome" hidden>
+          <strong></strong><span></span
+          ><button id="rematch" class="primary" hidden>再来一场</button>
+        </div>
+        <div id="overlay" hidden><button id="resume">▶　继续对战</button></div>
+      </section>
+      <section id="lab" hidden aria-label="训练控制">
+        <div class="lab-tools">
+          <label
+            >假人
+            <select id="dummy"></select
+          ></label>
+          <label><input id="infinite" type="checkbox" checked />无限体力</label>
+          <label><input id="resources" type="checkbox" checked />无限能量</label>
+          <label><input id="hitbox" type="checkbox" />攻击框</label>
+          <label><input id="hurtbox" type="checkbox" />受击框</label>
+          <button id="next-frame">步进 1F</button>
+          <button id="position">回到近身</button>
+        </div>
+        <div class="lab-data"></div>
+        <div class="commands"><b>输入</b><code id="command-trace"></code></div>
+      </section>
+      <div id="net-state"></div>
+      <section id="decks" aria-label="实时按键和动作"></section>
+      <footer>
+        <div class="status"><i></i><span id="fps">— FPS</span></div>
+        <div class="guide">
+          点击角色名重新选人　·　中拳 + 中脚 格挡　·　重拳 + 重脚 冲击　·　轻拳 + 轻脚 投技
+        </div>
+        <button id="debug" role="switch" aria-checked="false">碰撞框<b></b></button>
+      </footer>
+    </main>
+    <dialog aria-labelledby="settings-title">
+      <form method="dialog">
+        <div class="row">
+          <h2 id="settings-title">按键设置</h2>
+          <button id="close" type="button" aria-label="关闭">×</button>
+        </div>
+        <p>点击键位，再按下新按键。N 表示数字小键盘。双方键位不能重复。</p>
+        <div id="editor"></div>
+        <details id="shortcuts">
+          <summary>自定义组合键</summary>
+          <p>
+            选中两到三个拳脚键，点「绑定」后按一个键。按住可持续输入，× 清除绑定。联机使用本机 P1。
+          </p>
+          <select id="shortcut-side" aria-label="组合键玩家">
+            <option value="0">P1</option>
+            <option value="1">P2</option>
+          </select>
+          <div id="shortcut-rows"></div>
+        </details>
+        <details id="devices">
+          <summary>手柄设置　<span id="pad-count"></span></summary>
+          <p>点一下游戏窗口，再按手柄按键。十字键或左摇杆移动，Start 暂停。联机用 P1。</p>
+          <div id="pad-status"></div>
+          <label><input type="checkbox" id="pad-test" /> 测试按键（暂时关闭手柄菜单操作）</label>
+          <div id="pad-config"></div>
+        </details>
+        <div class="av">
+          <label for="volume">音效 <output id="loudness"></output></label
+          ><input type="range" id="volume" value="55" min="0" max="100" /><label
+            ><input type="checkbox" checked id="shake" /> 命中震屏</label
+          >
+        </div>
+        <div class="settings-actions">
+          <p id="hint" role="status"></p>
+          <div class="row">
+            <button id="defaults" type="button">恢复默认</button
+            ><button class="primary" id="save">保存设置</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="move-guide" aria-labelledby="guide-title">
+      <div class="row">
+        <h2 id="guide-title">出招表</h2>
+        <div class="tabs">
+          <button aria-pressed="true">P1</button><button aria-pressed="false">P2</button>
+        </div>
+        <button class="dismiss" aria-label="关闭出招表">×</button>
+      </div>
+      <p class="legend"></p>
+      <div class="move-list"></div>
+      <section class="practice">
+        <b class="example"></b><b class="route"></b>
+        <p>方向依次输入，最后一个方向与攻击键同时按。连段中每次命中后接下一招。换边后左右反转。</p>
+      </section>
+    </dialog>
+    <dialog id="selection" aria-labelledby="select-title">
+      <div class="select-head">
+        <h2 id="select-title">角色选择</h2>
+        <small>FIGHTER SELECT</small><button id="cancel-pick" aria-label="返回比赛">×</button>
+      </div>
+      <div id="cpu-options" hidden>
+        <label for="difficulty">CPU 难度</label
+        ><select id="difficulty">
+          <option value="easy">入门</option>
+          <option value="normal" selected>标准</option>
+          <option value="hard">高手</option></select
+        ><span>P1 玩家　/　P2 电脑</span>
+      </div>
+      <div class="lineup">
+        <button class="pick-side p1" aria-label="选择 P1 角色"></button><i>VS</i
+        ><button class="pick-side p2" aria-label="选择 P2 角色"></button>
+      </div>
+      <div id="portraits"></div>
+      <div class="select-bottom">
+        <p id="select-tip"></p>
+        <button class="primary" id="fight">开始新对战　▶</button>
+      </div>
+    </dialog>
+    <dialog id="info" aria-labelledby="info-title">
+      <h2 id="info-title">关于 RUSH LAB</h2>
+      <p>双人像素格斗实验场　·　v0.11.1</p>
+      <p>
+        单人和双人对战采用三局两胜，每回合 99
+        秒。训练模式不限时，可暂停逐帧练习。对战中点「出招表」查看所选角色的指令。
+      </p>
+      <p>
+        P1 默认使用 WASD 移动，UIO 出拳，JKL 出脚。P2
+        使用方向键和数字小键盘。支持改键、触屏操作和手柄。非标准手柄可在操作设置里测试键位。
+      </p>
+      <p>本项目为非官方原型，使用项目提供的角色参考图制作像素素材。招式与平衡数值均为项目设计。</p>
+      <form method="dialog"><button class="primary">返回菜单</button></form>
+    </dialog>
+    <dialog id="room" aria-labelledby="room-title">
+      <div class="row">
+        <div>
+          <span class="eyebrow">ONLINE　/　VS</span>
+          <h2 id="room-title">远程对战</h2>
+        </div>
+        <button id="room-close" aria-label="退出房间">×</button>
+      </div>
+      <div id="net-roster"></div>
+      <label class="direct-choice"
+        ><input type="checkbox" id="direct" checked /> 优先直连，失败时自动走云端</label
+      >
+      <small class="direct-info">直连会向对手暴露网络地址。仅与信任的好友开启。</small>
+      <button id="host" class="primary">创建房间</button>
+      <div class="row">
+        <input
+          id="room-code"
+          type="text"
+          maxlength="6"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="六位房间号"
+          aria-label="六位房间号"
+        /><button id="join">加入对战</button>
+      </div>
+      <p id="room-status" role="status"></p>
+      <div id="invite" hidden>
+        <input aria-label="房间邀请链接" readonly /><button id="copy-invite">复制邀请链接</button>
+      </div>
+    </dialog>
+    <dialog id="rotate-phone" aria-labelledby="rotate-title">
+      <svg viewBox="0 0 108 80" aria-hidden="true">
+        <g transform="rotate(-24 54 42)">
+          <rect x="17" y="20" width="74" height="44" rx="7" fill="#141229" stroke-width="3" />
+          <path d="M84 37v10M26 42h13m-6.5-6.5v13" stroke-width="3" />
+          <circle cx="68" cy="46" r="3" fill="#ffcc52" stroke="none" />
+          <circle cx="75" cy="39" r="3" fill="#ff6988" stroke="none" />
+        </g>
+        <path d="M8 32Q13 8 39 5l-7-4m7 4-6 8m67 35Q95 72 69 75l7 4m-7-4 6-8" stroke-width="3" />
+      </svg>
+      <h2 id="rotate-title">请横屏游玩</h2>
+      <p>将手机横过来，左手控制方向，右手出招。</p>
+      <small>画面没有旋转？请关闭手机的方向锁定。</small>
+      <button type="button">继续竖屏游玩</button>
+    </dialog>
+    <div id="message" role="status" hidden></div>
+    <div id="boot-notice" hidden role="status">
+      <span>正在下载游戏，请稍候…</span>
+      <button type="button" onclick="location.reload()">重新加载</button>
+    </div>
+    <script>
+      // 在模块加载前启动，脚本请求失败时也能给出恢复入口。
+      ;(function () {
+        var notice = document.getElementById('boot-notice')
+        window.setTimeout(function () {
+          if (notice.isConnected) notice.hidden = false
+        }, 6000)
+        window.setTimeout(function () {
+          if (notice.isConnected)
+            notice.querySelector('span').textContent =
+              '加载超时，请在 Chrome 或 Edge 中打开，或切换网络重试。'
+        }, 22000)
+      })()
+    </script>
+  </body>
+</html>
